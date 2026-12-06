@@ -1087,7 +1087,24 @@
                                 const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
                                 if (!rawText) throw new Error("Respons Gemini kosong atau tidak sah.");
 
-                                rphData = JSON.parse(rawText);
+                                // Gemini kadang-kadang membungkus JSON dengan ```json ... ```
+                                // atau menambah sedikit teks. Bersihkan sebelum parse.
+                                let cleanText = rawText.trim()
+                                    .replace(/^```(?:json)?\\s*/i, "")
+                                    .replace(/\\s*```$/i, "")
+                                    .trim();
+
+                                try {
+                                    rphData = JSON.parse(cleanText);
+                                } catch (parseErr) {
+                                    const start = cleanText.indexOf("{");
+                                    const end = cleanText.lastIndexOf("}");
+                                    if (start !== -1 && end > start) {
+                                        rphData = JSON.parse(cleanText.slice(start, end + 1));
+                                    } else {
+                                        throw new Error("Format JSON daripada Gemini tidak sah: " + parseErr.message);
+                                    }
+                                }
                                 apiSuccess = true;
                                 currentKeyIndex = (keyIndex + 1) % validKeys.length;
                                 setCachedRPH(cacheKey, rphData);
@@ -1129,13 +1146,11 @@
             } catch (err) {
                 console.error(err);
                 
-                if(err.message.includes("kunci API")) {
-                     document.getElementById('error-text').innerText = err.message;
-                     errorDiv.classList.remove('hidden');
-                     statusIndicator.innerHTML = '<i data-lucide="wifi-off" class="w-4 h-4 text-red-600"></i> Ralat API Key';
-                } else {
-                     statusIndicator.innerHTML = '<i data-lucide="wifi-off" class="w-4 h-4 text-orange-600"></i> Mod Luar Talian (Smart Fallback)';
-                }
+                document.getElementById('error-text').innerText =
+                    "Gemini API gagal: " + (err.message || "Ralat tidak diketahui.");
+                errorDiv.classList.remove('hidden');
+                statusIndicator.innerHTML =
+                    '<i data-lucide="wifi-off" class="w-4 h-4 text-red-600"></i> Ralat Gemini API';
                 
                 const fallbackData = generateFallback(selectedSP, mode);
                 fallbackData.mode = mode;
