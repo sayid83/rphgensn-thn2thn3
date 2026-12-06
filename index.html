@@ -118,7 +118,7 @@
         // GEMINI API - VERSI GITHUB / GUNA SENDIRI
         // Masukkan API key baharu anda di bawah.
         // Jika repository GitHub PUBLIC, key ini boleh dilihat oleh orang lain.
-        const apiKeys = ["AIzaSyBUJTET-iPqlMlgRoKc5J1sQnUyyecs1mM"];
+        const apiKeys = ["AQ.Ab8RN6I_-dLFJi0mdsCini0aPUTlrAoTBsxQSbba8Pm_mtztvA"];
 
         const aiModel = "gemini-2.5-flash";
         let currentKeyIndex = 0;
@@ -1021,7 +1021,7 @@
                 }
             `;
 
-            const validKeys = apiKeys.filter(k => k && k.trim() !== "" && !k.includes("AIzaSyBUJTET-iPqlMlgRoKc5J1sQnUyyecs1mM"));
+            const validKeys = apiKeys.filter(k => k && k.trim() !== "" && !k.includes("YOUR_GEMINI_API_KEY_HERE"));
             const cacheKey = getRPHCacheKey(formData, mode);
             let apiSuccess = false;
             let rphData;
