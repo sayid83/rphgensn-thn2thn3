@@ -1129,13 +1129,11 @@
             } catch (err) {
                 console.error(err);
                 
-                if(err.message.includes("kunci API") || err.message.includes("HTTP") || err.message.includes("API") || err.message.includes("401") || err.message.includes("403") || err.message.includes("404") || err.message.includes("429")) {
-                     document.getElementById('error-text').innerText = "Gemini API gagal: " + err.message;
+                if(err.message.includes("kunci API")) {
+                     document.getElementById('error-text').innerText = err.message;
                      errorDiv.classList.remove('hidden');
-                     statusIndicator.innerHTML = '<i data-lucide="wifi-off" class="w-4 h-4 text-red-600"></i> Ralat Gemini API';
+                     statusIndicator.innerHTML = '<i data-lucide="wifi-off" class="w-4 h-4 text-red-600"></i> Ralat API Key';
                 } else {
-                     document.getElementById('error-text').innerText = "Gemini tidak dapat digunakan: " + err.message;
-                     errorDiv.classList.remove('hidden');
                      statusIndicator.innerHTML = '<i data-lucide="wifi-off" class="w-4 h-4 text-orange-600"></i> Mod Luar Talian (Smart Fallback)';
                 }
                 
